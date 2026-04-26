@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini X</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Mini X</h1>
+    <div id="userArea" class="user-area">
+      <span id="userEmail"></span>
+      <button id="logoutBtn" class="btn btn-ghost">ログアウト</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ログインフォーム -->
+    <section id="authSection" class="card">
+      <h2 id="authTitle">ログイン</h2>
+      <form id="authForm">
+        <input id="email" type="email" placeholder="メールアドレス" required />
+        <input id="password" type="password" placeholder="パスワード (6文字以上)" minlength="6" required />
+        <button id="authSubmit" type="submit" class="btn btn-primary">ログイン</button>
+      </form>
+      <p class="switch">
+        <a href="#" id="toggleAuth">アカウントをお持ちでない方はこちら（新規登録）</a>
+      </p>
+      <p id="authMsg" class="msg"></p>
+    </section>
+
+    <!-- 投稿フォーム＆タイムライン -->
+    <section id="appSection" class="hidden">
+      <div class="card">
+        <form id="postForm">
+          <textarea id="postContent" placeholder="いまどうしてる？" maxlength="280" required></textarea>
+          <div class="post-actions">
+            <span id="charCount">0 / 280</span>
+            <button type="submit" class="btn btn-primary">つぶやく</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="timeline" class="timeline">
+        <p class="loading">読み込み中...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
